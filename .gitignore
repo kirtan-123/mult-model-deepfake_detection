@@ -135,6 +135,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+majorproj/
 
 # Spyder project settings
 .spyderproject
