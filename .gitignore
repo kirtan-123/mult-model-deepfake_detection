@@ -182,3 +182,4 @@ cython_debug/
 .cursorindexingignore
 /app/static/uploads
 /Samples
+/models
