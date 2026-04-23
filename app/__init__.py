@@ -3,6 +3,7 @@ import os
 
 def create_app():
     app = Flask(__name__)
+    app.config['SECRET_KEY'] = 'key here'  # Generate and add a strong secret key when deploying
     app.config['SECRET KEY'] = 'key here'  #Generate and add a Secret key here when deploying
     app.config['UPLOAD_FOLDER'] = os.path.join('app', 'static', 'uploads')
 

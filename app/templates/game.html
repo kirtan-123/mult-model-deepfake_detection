@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game - Real or Fake Challenge</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+
+        .quiz-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 18px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .quiz-image {
+            width: 100%;
+            height: 240px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 14px;
+            background: #eef6fb;
+        }
+
+        .feedback-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        .feedback-item {
+            background: #ffffff;
+            border-radius: 12px;
+            border: 1px solid #dbeaf2;
+            padding: 14px;
+        }
+
+        .feedback-item.correct {
+            border-left: 4px solid #22c55e;
+        }
+
+        .feedback-item.wrong {
+            border-left: 4px solid #ef4444;
+        }
+
+        .feedback-line {
+            margin: 4px 0;
+            color: #445a68;
+            font-size: 0.92rem;
+        }
+
+        .question-title {
+            font-size: 1rem;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .choice-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .choice-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #d8e7ef;
+            border-radius: 999px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #1f3d4d;
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 28px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.08), rgba(14, 165, 233, 0.08));
+            border-left: 4px solid #0891b2;
+            margin-top: 16px;
+        }
+
+        .result-score {
+            font-size: 2rem;
+            color: #0f5f7a;
+            font-weight: 800;
+            margin: 10px 0;
+        }
+
+        .meta-note {
+            color: #5b7180;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="nav">
+            <a href="{{ url_for('main.index') }}"><i class="icon fas fa-home"></i>Home</a>
+            <a href="{{ url_for('main.learn') }}"><i class="icon fas fa-graduation-cap"></i>Learn</a>
+            <a href="{{ url_for('main.news') }}"><i class="icon fas fa-newspaper"></i>News</a>
+            <a href="{{ url_for('main.game') }}" class="active"><i class="icon fas fa-gamepad"></i>Game</a>
+        </nav>
+
+        <div class="card">
+            <h1><i class="icon fas fa-gamepad"></i>Real or Fake Game</h1>
+            <p>Guess whether each image is real or fake. You get 5 random images per round.</p>
+        </div>
+
+        {% if game_error %}
+        <div class="card">
+            <div class="result-box">
+                <h2><i class="fas fa-triangle-exclamation"></i> Game unavailable</h2>
+                <p class="meta-note">{{ game_error }}</p>
+            </div>
+        </div>
+        {% elif score is defined %}
+        <div class="card">
+            <div class="result-box">
+                <h2><i class="fas fa-flag-checkered"></i> Round Complete</h2>
+                <div class="result-score">You have guessed {{ score }}/{{ total }} correct</div>
+                <p class="meta-note">Try another round with a new random set.</p>
+
+                {% if feedback %}
+                <div class="feedback-grid">
+                    {% for item in feedback %}
+                    <div class="feedback-item {% if item.is_correct %}correct{% else %}wrong{% endif %}">
+                        <img src="{{ item.image_url }}" alt="Feedback image {{ item.index }}" class="quiz-image" style="height: 170px; margin-bottom: 10px;">
+                        <div class="feedback-line"><strong>Image {{ item.index }}</strong></div>
+                        <div class="feedback-line">Your guess: <strong>{{ item.guessed|capitalize }}</strong></div>
+                        <div class="feedback-line">Correct answer: <strong>{{ item.actual|capitalize }}</strong></div>
+                        <div class="feedback-line">
+                            {% if item.is_correct %}
+                            <i class="fas fa-circle-check" style="color: #22c55e;"></i> Correct
+                            {% else %}
+                            <i class="fas fa-circle-xmark" style="color: #ef4444;"></i> Incorrect
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div style="margin-top: 18px;">
+                    <a href="{{ url_for('main.game') }}" class="btn"><i class="fas fa-rotate"></i> Play Again</a>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="card">
+            <form action="{{ url_for('main.game_submit') }}" method="POST">
+                <div class="quiz-grid">
+                    {% for question in questions %}
+                    <div class="quiz-card">
+                        <img src="{{ question.image_url }}" alt="Game image {{ loop.index }}" class="quiz-image">
+                        <div class="question-title">Image {{ loop.index }}: Is this real or fake?</div>
+                        <div class="choice-group">
+                            <label class="choice-label">
+                                <input type="radio" name="guess_{{ question.index }}" value="real" required>
+                                Real
+                            </label>
+                            <label class="choice-label">
+                                <input type="radio" name="guess_{{ question.index }}" value="fake" required>
+                                Fake
+                            </label>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div style="margin-top: 22px; text-align: center;">
+                    <button type="submit" class="btn"><i class="fas fa-check"></i> Submit Answers</button>
+                </div>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

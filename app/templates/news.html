@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepfake News - Latest Updates & Insights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .news-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .news-article {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .news-article:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .news-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #f3f4f6, #e0f2fe);
+        }
+
+        .news-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .news-source {
+            display: inline-block;
+            background: linear-gradient(135deg, #0891b2, #0ea5e9);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+        .news-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .news-description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 15px;
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        .news-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .news-date {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .news-link {
+            background: linear-gradient(135deg, #0891b2, #0ea5e9);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .news-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(8, 145, 178, 0.4);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            color: #0891b2;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h2 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <a href="{{ url_for('main.index') }}"><i class="icon fas fa-home"></i>Home</a>
+            <a href="{{ url_for('main.learn') }}"><i class="icon fas fa-graduation-cap"></i>Learn</a>
+            <a href="{{ url_for('main.news') }}" class="active"><i class="icon fas fa-newspaper"></i>News</a>
+            <a href="{{ url_for('main.game') }}"><i class="icon fas fa-gamepad"></i>Game</a>
+        </nav>
+
+        <!-- Main Card -->
+        <div class="card">
+            <h1><i class="icon fas fa-newspaper"></i>Latest Deepfake News</h1>
+            <p>Stay updated with the latest news, research, and developments in deepfake detection and AI security.</p>
+        </div>
+
+        <!-- News Articles -->
+        {% if articles %}
+            <div class="news-container">
+                {% for article in articles %}
+                    <div class="news-article">
+                        {% if article.image %}
+                            <img src="{{ article.image }}" alt="News article" class="news-image" onerror="this.src='{{ url_for('static', filename='backup.jpg') }}';">  
+                        {% else %}
+                            <img src="{{ url_for('static', filename='backup.jpg') }}" alt="News backup image" class="news-image">
+                        {% endif %}
+                        
+                        <div class="news-content">
+                            <span class="news-source"><i class="fas fa-building"></i> {{ article.source }}</span>
+                            <h3 class="news-title">{{ article.title }}</h3>
+                            <p class="news-description">{{ article.description }}</p>
+                            
+                            <div class="news-footer">
+                                <span class="news-date">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    {{ article.publishedAt[:10] }}
+                                </span>
+                                {% if article.url %}
+                                    <a href="{{ article.url }}" target="_blank" class="news-link">
+                                        Read More <i class="fas fa-external-link-alt"></i>
+                                    </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="card">
+                <div class="empty-state">
+                    <i class="fas fa-wifi-slash"></i>
+                    <h2>Unable to Load News</h2>
+                    <p>We couldn't fetch the latest news articles at the moment. Please try again later.</p>
+                    <br>
+                    <a href="{{ url_for('main.news') }}" class="btn">
+                        <i class="fas fa-redo"></i> Retry
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Info Card -->
+        <div class="card">
+            <h2><i class="icon fas fa-info-circle"></i>News Updates</h2>
+            <p>We aggregate the latest news and developments related to deepfake technology, AI security, and digital authenticity. These articles highlight real-world impacts, regulatory changes, and emerging threats in the deepfake landscape.</p>
+            <div style="margin-top: 20px; padding: 20px; background: rgba(8, 145, 178, 0.08); border-radius: 15px; border-left: 4px solid #0891b2;">
+                <p style="font-size: 0.95rem; color: #555;">
+                    <i class="fas fa-lightbulb" style="color: #0891b2; margin-right: 10px;"></i>
+                    <strong>Tip:</strong> Stay informed about deepfake threats and use our detection tool to verify suspicious images.
+                </p>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card">
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ url_for('main.index') }}" class="btn">
+                    <i class="fas fa-upload"></i> Try Detection Tool
+                </a>
+                <a href="{{ url_for('main.learn') }}" class="btn btn-secondary">
+                    <i class="fas fa-graduation-cap"></i> Learn Detection Tips
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

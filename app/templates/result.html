@@ -1,14 +1,135 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Result - Deepfake Analysis Complete</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
 </head>
 <body>
-    <h1>Detection Result</h1>
-    <img src="{{ image_path }}" alt="Uploaded Image" width="300">
-    <p><strong>Result:</strong> {{ result }}</p>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <a href="{{ url_for('main.index') }}"><i class="icon fas fa-home"></i>Home</a>
+            <a href="{{ url_for('main.learn') }}"><i class="icon fas fa-graduation-cap"></i>Learn</a>
+            <a href="{{ url_for('main.news') }}"><i class="icon fas fa-newspaper"></i>News</a>
+            <a href="{{ url_for('main.game') }}"><i class="icon fas fa-gamepad"></i>Game</a>
+        </nav>
 
-    <a href="{{ url_for('main.index') }}">← Try another image</a>
+        <!-- Main Result Card -->
+        <div class="card">
+            <h1><i class="icon fas fa-search"></i>Multi-Model Analysis Complete</h1>
+            <p>Image analyzed by multiple detection systems.</p>
+        </div>
+
+        <!-- Image and Result Card -->
+        <div class="card result-container">
+            <div style="text-align: center;">
+                <img src="{{ image_path }}" alt="Uploaded Image" class="result-image">
+            </div>
+            
+            <!-- Final Result -->
+            <div class="result-text {% if 'fake' in final_result.lower() %}result-fake{% else %}result-real{% endif %}" style="margin-bottom: 30px;">
+                <i class="fas {% if 'fake' in final_result.lower() %}fa-times-circle{% else %}fa-check-circle{% endif %}"></i>
+                <strong>Final Verdict:</strong> {{ final_result }}
+            </div>
+        </div>
+
+        <!-- Detailed Analysis Card -->
+        <div class="card">
+            <h2><i class="icon fas fa-microscope"></i>Analysis Details</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-top: 20px;">
+                <div style="text-align: center; padding: 20px; background: rgba(8, 145, 178, 0.05); border-radius: 15px;">
+                    <i class="fas fa-microchip" style="font-size: 2rem; color: #0891b2; margin-bottom: 10px;"></i>
+                    <h3 style="color: #2c3e50; margin-bottom: 10px;">Diverse Detection</h3>
+                    <p style="font-size: 0.9rem;">Multiple analysis approaches capture different manipulation patterns</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: rgba(8, 145, 178, 0.05); border-radius: 15px;">
+                    <i class="fas fa-robot" style="font-size: 2rem; color: #0891b2; margin-bottom: 10px;"></i>
+                    <h3 style="color: #2c3e50; margin-bottom: 10px;">Cross-Validation</h3>
+                    <p style="font-size: 0.9rem;">Independent predictions reduce single-model bias and blind spots</p>
+                </div>
+                <div style="text-align: center; padding: 20px; background: rgba(8, 145, 178, 0.05); border-radius: 15px;">
+                    <i class="fas fa-check-shield" style="font-size: 2rem; color: #0891b2; margin-bottom: 10px;"></i>
+                    <h3 style="color: #2c3e50; margin-bottom: 10px;">Higher Reliability</h3>
+                    <p style="font-size: 0.9rem;">Confidence-based fusion improves robustness in real-world scenarios</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations Card -->
+        <div class="card">
+            <h2><i class="icon fas fa-lightbulb"></i>Recommendations</h2>
+            {% if 'fake' in final_result.lower() %}
+            <div style="background: linear-gradient(135deg, #ff6b6b, #ee5a52); color: white; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                <h3 style="color: white; margin-bottom: 15px;"><i class="fas fa-exclamation-triangle"></i> Potential Deepfake Detected</h3>
+                <ul style="text-align: left; color: rgba(255, 255, 255, 0.9);">
+                    <li>Exercise caution when sharing this image</li>
+                    <li>Verify the source and context</li>
+                    <li>Consider additional verification methods</li>
+                    <li>Be aware of potential misinformation</li>
+                </ul>
+            </div>
+            {% else %}
+            <div style="background: linear-gradient(135deg, #2ecc71, #27ae60); color: white; padding: 20px; border-radius: 15px; margin: 20px 0;">
+                <h3 style="color: white; margin-bottom: 15px;"><i class="fas fa-check-circle"></i> Authentic Image</h3>
+                <ul style="text-align: left; color: rgba(255, 255, 255, 0.9);">
+                    <li>Image appears to be authentic</li>
+                    <li>No significant manipulation detected</li>
+                    <li>Safe to share with confidence</li>
+                    <li>Continue to verify sources when possible</li>
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card">
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ url_for('main.index') }}" class="btn">
+                    <i class="fas fa-upload"></i> Analyze Another Image
+                </a>
+                <a href="{{ url_for('main.learn') }}" class="btn btn-secondary">
+                    <i class="fas fa-graduation-cap"></i> Learn More Tips
+                </a>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="card" style="background: rgba(255, 255, 255, 0.8); border: 2px solid #e0e0e0;">
+            <p style="font-size: 0.9rem; color: #666; text-align: center; margin: 0;">
+                <i class="fas fa-info-circle" style="color: #0891b2; margin-right: 8px;"></i>
+                <strong>Disclaimer:</strong> This analysis combines multiple detection systems. Use this result as one verification signal along with source checks and context.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate result text
+            const resultText = document.querySelector('.result-text');
+            if (resultText) {
+                setTimeout(() => {
+                    resultText.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        resultText.style.transform = 'scale(1)';
+                    }, 200);
+                }, 500);
+            }
+
+            // Add click effect to image
+            const resultImage = document.querySelector('.result-image');
+            if (resultImage) {
+                resultImage.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.1)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 200);
+                });
+            }
+        });
+    </script>
 </body>
 </html>

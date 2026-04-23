@@ -2,20 +2,543 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Learn Deepfake Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn Deepfake Detection - Expert Tips & Techniques</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .section-intro {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.08), rgba(14, 165, 233, 0.08));
+            padding: 30px;
+            border-radius: 15px;
+            border-left: 5px solid #0891b2;
+            margin: 20px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, #0891b2, #0ea5e9);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(8, 145, 178, 0.3);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.95;
+        }
+
+        .detection-method {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .method-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #0891b2;
+            transition: all 0.3s ease;
+        }
+
+        .method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .method-icon {
+            font-size: 2.5rem;
+            color: #0891b2;
+            margin-bottom: 15px;
+        }
+
+        .method-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 12px;
+        }
+
+        .method-desc {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .method-list {
+            font-size: 0.85rem;
+            color: #777;
+        }
+
+        .method-list li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .method-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #0891b2;
+            font-weight: bold;
+        }
+
+        .comparison-table {
+            width: 100%;
+            margin: 25px 0;
+            border-collapse: collapse;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #0891b2, #0ea5e9);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(8, 145, 178, 0.03);
+        }
+
+        .pro-badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .con-badge {
+            display: inline-block;
+            background: #f59e0b;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #e63946;
+        }
+
+        .warning-box h3 {
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 5px solid #1e8449;
+        }
+
+        .success-box h3 {
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 30px;
+            padding-left: 40px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 10px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background: #0891b2;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #0891b2;
+        }
+
+        .timeline-item::after {
+            content: "";
+            position: absolute;
+            left: 19px;
+            top: 25px;
+            width: 2px;
+            height: 30px;
+            background: #0891b2;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-item h4 {
+            color: #0891b2;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .checklist {
+            background: rgba(8, 145, 178, 0.05);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin: 15px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .checklist-item input {
+            margin-right: 15px;
+            margin-top: 2px;
+            cursor: pointer;
+        }
+
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+    </style>
 </head>
 <body>
-    <h1>How to Detect Deepfakes</h1>
-    <p>Here are some tips to spot fake images manually:</p>
-    <ul>
-        <li>Check for inconsistent lighting or shadows.</li>
-        <li>Look at unnatural facial features or distortions.</li>
-        <li>Zoom in — fake images often have blurry edges or mismatched textures.</li>
-        <li>Observe background artifacts or mismatched reflections.</li>
-        <li>Use AI tools (like this one!) for better accuracy.</li>
-    </ul>
+    <div class="container">
+        <!-- Navigation -->
+        <nav class="nav">
+            <a href="{{ url_for('main.index') }}"><i class="icon fas fa-home"></i>Home</a>
+            <a href="{{ url_for('main.learn') }}" class="active"><i class="icon fas fa-graduation-cap"></i>Learn</a>
+            <a href="{{ url_for('main.news') }}"><i class="icon fas fa-newspaper"></i>News</a>
+            <a href="{{ url_for('main.game') }}"><i class="icon fas fa-gamepad"></i>Game</a>
+        </nav>
 
-    <a href="{{ url_for('main.index') }}">← Back to Upload</a>
+        <!-- Main Card -->
+        <div class="card">
+            <h1><i class="icon fas fa-graduation-cap"></i>Deepfake Detection Guide</h1>
+            <p>A comprehensive guide to understanding, identifying, and combating deepfake technology. Learn from experts and master the art of digital authenticity verification.</p>
+        </div>
+
+        <!-- Overview Section -->
+        <div class="card">
+            <h2><i class="icon fas fa-circle-info"></i>What Are Deepfakes?</h2>
+            <div class="section-intro">
+                <p><strong>Deepfakes</strong> are synthetic media created using deep learning and artificial intelligence techniques to replace, manipulate, or generate visual content. They can convincingly mimic a person's appearance, voice, and mannerisms, making them difficult to detect with the naked eye.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">Increase in deepfakes yearly</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">96%</div>
+                    <div class="stat-label">Are non-consensual videos</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">$1M+</div>
+                    <div class="stat-label">Cost per attack</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">A.I.</div>
+                    <div class="stat-label">Best detection method</div>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 25px; color: #2c3e50;">Impact & Threats</h3>
+            <ul style="margin-top: 15px;">
+                <li style="margin: 10px 0; color: #666;"><strong>Reputational Damage:</strong> False videos can destroy careers and relationships</li>
+                <li style="margin: 10px 0; color: #666;"><strong>Misinformation:</strong> Deepfakes spread false narratives and conspiracy theories</li>
+                <li style="margin: 10px 0; color: #666;"><strong>Fraud & Scams:</strong> Used for financial scams and identity theft</li>
+                <li style="margin: 10px 0; color: #666;"><strong>Election Interference:</strong> Potential tool for political manipulation</li>
+                <li style="margin: 10px 0; color: #666;"><strong>Non-Consensual Content:</strong> Majority used to create explicit material</li>
+            </ul>
+        </div>
+
+        <!-- Manual Detection Methods -->
+        <div class="card">
+            <h2><i class="icon fas fa-eye"></i>Manual Detection Techniques</h2>
+            <p style="margin-bottom: 25px;">While AI tools are most accurate, these manual techniques can help identify obvious deepfakes:</p>
+
+            <div class="detection-method">
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-lightbulb"></i></div>
+                    <div class="method-title">Lighting Analysis</div>
+                    <div class="method-desc">Check for inconsistent lighting and shadows that don't match the natural light source.</div>
+                    <ul class="method-list">
+                        <li>Uneven light distribution</li>
+                        <li>Mismatched shadow angles</li>
+                        <li>Impossible reflections</li>
+                        <li>Color temperature inconsistencies</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-face-smile"></i></div>
+                    <div class="method-title">Facial Features</div>
+                    <div class="method-desc">Look for unnatural facial expressions and anatomical impossibilities.</div>
+                    <ul class="method-list">
+                        <li>Asymmetrical expressions</li>
+                        <li>Unnatural blinking patterns</li>
+                        <li>Distorted mouth movements</li>
+                        <li>Eye dimension changes</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-magnifying-glass"></i></div>
+                    <div class="method-title">Edge Detection</div>
+                    <div class="method-desc">Examine boundaries between face and background for blurring or artifacts.</div>
+                    <ul class="method-list">
+                        <li>Pixelated edges</li>
+                        <li>Blurry hair boundaries</li>
+                        <li>Floating facial parts</li>
+                        <li>Texture mismatches</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-image"></i></div>
+                    <div class="method-title">Background Check</div>
+                    <div class="method-desc">Analyze the background for distortions and unnatural patterns.</div>
+                    <ul class="method-list">
+                        <li>Distorted objects</li>
+                        <li>Unnatural reflections</li>
+                        <li>Warped textures</li>
+                        <li>Impossible geometry</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-palette"></i></div>
+                    <div class="method-title">Skin Texture</div>
+                    <div class="method-desc">Look for unnaturally smooth or inconsistent skin appearance.</div>
+                    <ul class="method-list">
+                        <li>Too-smooth skin</li>
+                        <li>Color inconsistencies</li>
+                        <li>Missing pores/blemishes</li>
+                        <li>Artificial smoothness</li>
+                    </ul>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-video"></i></div>
+                    <div class="method-title">Motion Analysis</div>
+                    <div class="method-desc">For videos, analyze movement for unnatural patterns or glitches.</div>
+                    <ul class="method-list">
+                        <li>Jerky movements</li>
+                        <li>Unnatural head tilts</li>
+                        <li>Inconsistent lip-sync</li>
+                        <li>Frame skipping artifacts</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="card">
+            <h2><i class="icon fas fa-table"></i>Detection Methods Comparison</h2>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Detection Method</th>
+                        <th>Accuracy</th>
+                        <th>Pros</th>
+                        <th>Cons</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>AI Detection</strong></td>
+                        <td>95-99%</td>
+                        <td><span class="pro-badge">Highly Accurate</span></td>
+                        <td><span class="con-badge">Requires Testing</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Manual Inspection</strong></td>
+                        <td>40-60%</td>
+                        <td><span class="pro-badge">Always Available</span></td>
+                        <td><span class="con-badge">Requires Expertise</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Metadata Analysis</strong></td>
+                        <td>60-80%</td>
+                        <td><span class="pro-badge">Digital Evidence</span></td>
+                        <td><span class="con-badge">Can Be Stripped</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Forensic Analysis</strong></td>
+                        <td>85-95%</td>
+                        <td><span class="pro-badge">Scientific Based</span></td>
+                        <td><span class="con-badge">Time Consuming</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Advanced Techniques -->
+        <div class="card">
+            <h2><i class="icon fas fa-microscope"></i>Advanced Detection Techniques</h2>
+            <p style="margin-bottom: 25px;">For professionals and researchers:</p>
+
+            <div class="detection-method">
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-binary"></i></div>
+                    <div class="method-title">Frequency Analysis</div>
+                    <div class="method-desc">Examine frequency domain using FFT to identify unnatural patterns and compression artifacts.</div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-cube"></i></div>
+                    <div class="method-title">Pixel-Level Analysis</div>
+                    <div class="method-desc">Inspect individual pixel values for compression artifacts, inconsistencies, and generation traces.</div>
+                </div>
+
+                <div class="method-card">
+                    <div class="method-icon"><i class="fas fa-film"></i></div>
+                    <div class="method-title">Temporal Consistency</div>
+                    <div class="method-desc">For videos, analyze frame-to-frame consistency, optical flow, and motion patterns.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Verification Checklist -->
+        <div class="card">
+            <h2><i class="icon fas fa-clipboard-check"></i>Quick Verification Checklist</h2>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">Source verification - Is the source reliable and credible?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">Context check - Does the content fit the context and timeline?</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">Visual inspection - Look for lighting, shadow, and texture inconsistencies</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">Reverse image search - Check if the image appears elsewhere</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">AI Detection - Use professional AI tools for verification</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check6">
+                    <label for="check6">Expert consultation - Consult professionals if uncertain</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Best Practices -->
+        <div class="card">
+            <h2><i class="icon fas fa-shield-alt"></i>Best Practices for Protection</h2>
+            
+            <div class="success-box">
+                <h3><i class="fas fa-check-circle"></i> Do's</h3>
+                <ul style="margin-left: 20px; color: rgba(255, 255, 255, 0.95);">
+                    <li>Always verify content from multiple sources before sharing</li>
+                    <li>Use AI detection tools for suspicious content</li>
+                    <li>Check publication dates and original sources</li>
+                    <li>Consult experts when dealing with sensitive content</li>
+                    <li>Report suspected deepfakes to appropriate authorities</li>
+                    <li>Keep yourself updated on detection technology</li>
+                </ul>
+            </div>
+
+            <div class="warning-box">
+                <h3><i class="fas fa-exclamation-triangle"></i> Don'ts</h3>
+                <ul style="margin-left: 20px; color: rgba(255, 255, 255, 0.95);">
+                    <li>Never share unverified content that could harm someone</li>
+                    <li>Don't rely solely on visual inspection for professional verification</li>
+                    <li>Avoid spreading panic about potential deepfakes without confirmation</li>
+                    <li>Don't create or distribute non-consensual deepfakes (illegal)</li>
+                    <li>Never ignore signs of obvious manipulation</li>
+                    <li>Don't assume all synthetic media is harmful by default</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="card">
+            <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;">
+                <a href="{{ url_for('main.index') }}" class="btn">
+                    <i class="fas fa-upload"></i> Test With Our AI Tool
+                </a>
+                <a href="{{ url_for('main.news') }}" class="btn btn-secondary">
+                    <i class="fas fa-newspaper"></i> Read Latest News
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
 </body>
 </html>
